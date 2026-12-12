@@ -1101,6 +1101,12 @@ jobs:
           rm -f .opencode_issues.md
           rm -f opencode.json opencode.jsonc .opencode.json 2>/dev/null
           find . -type f -name 'REPORT*.md'          -not -path './.git/*' -delete
+          # “描述进行了哪些修改”的评审/审查类 md 一律不入库
+          find . -type f -name '*.md' \( \
+            -name 'DEEP_REVIEW*' -o -name 'REVIEW*' -o -name 'review_*' -o \
+            -name 'AUDIT*' -o -name '*_AUDIT*' -o -name '*_REVIEW*' -o \
+            -name 'BUGFIX*' -o -name 'CODE_AUDIT*' -o -name 'INDEPENDENT*' \
+          \) -not -path './.git/*' -delete
           find . -type f -name 'autodl_budget*.json' -not -path './.git/*' -delete
           for d in _build target; do
             if git ls-files --error-unmatch "$d" >/dev/null 2>&1; then
